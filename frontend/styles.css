@@ -3,19 +3,22 @@
    ======================================================== */
 
 :root {
-  /* Colores de marca */
+  /* Paleta de marca */
   --accent: #F97316;
   --accent-hover: #EA580C;
   --accent-active: #C2410C;
+  --accent-soft: #FDBA74;
   --accent-light: #FEF3C7;
-  --accent-subtle: rgba(249, 115, 22, 0.16);
-  
+  --accent-subtle: rgba(249, 115, 22, 0.14);
+
+  /* Estados */
   --danger: #C4314B;
   --danger-hover: #A82A40;
   --success: #237B4B;
   --success-bright: #30D158;
+  --warning: #FF9F0A;
 
-  /* Colores unificados de avatares (otras personas y canales) */
+  /* Colores unificados de avatares */
   --avatar-am: linear-gradient(135deg, #EC4899, #BE185D);
   --avatar-cr: linear-gradient(135deg, #3B82F6, #1D4ED8);
   --avatar-mg: linear-gradient(135deg, #10B981, #047857);
@@ -25,22 +28,37 @@
   --avatar-default: #18181B;
   --avatar-text: #FFFFFF;
 
-  /* Dark Theme (Default) */
-  --bg-topbar: #141414;
-  --bg-sidebar: #1F1F1F;
-  --bg-main: #242424;
-  --bg-card: #292929;
-  --bg-card-hover: #333333;
-  --bg-input: #1F1F1F;
-  --bg-secondary: #2E2E2E;
+  /* Superficies unificadas (Dark Architectural Zinc) */
+  --bg-base: #0B0C0E;
+  --bg-surface: #0F1013;
+  --bg-elevated: #18181B;
+  --bg-muted: #27272A;
+  --bg-muted-hover: #3F3F46;
+  --bg-overlay: rgba(11, 12, 14, 0.94);
+  --bg-overlay-bar: rgba(11, 12, 14, 0.85);
+  --bg-glass: rgba(255, 255, 255, 0.06);
+  --bg-glass-hover: rgba(255, 255, 255, 0.12);
 
-  --border-subtle: #383838;
-  --border-strong: #484848;
+  --bg-topbar: rgba(11, 12, 14, 0.92);
+  --bg-sidebar: rgba(13, 14, 17, 0.88);
+  --bg-main: rgba(11, 12, 14, 0.35);
+  --bg-card: #16181D;
+  --bg-card-hover: #1E2027;
+  --bg-input: #0F1013;
+  --bg-secondary: #18181B;
 
+  /* Bordes */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  /* Texto y botones principales */
   --text-primary: #FFFFFF;
-  --text-secondary: #C7C7C7;
-  --text-muted: #8F8F8F;
-  
+  --text-secondary: #E4E4E7;
+  --text-muted: #A1A1AA;
+  --btn-primary-bg: #FFFFFF;
+  --btn-primary-hover: #E4E4E7;
+  --btn-primary-text: #0A0A0A;
+
   --shadow-elevation: 0 4px 16px rgba(0, 0, 0, 0.45);
   --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.25);
   --radius-sm: 4px;
@@ -48,7 +66,8 @@
   --radius-lg: 10px;
   --radius-xl: 16px;
 
-  --font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+  /* Tipografía única */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-xs: 12px;
   --font-sm: 14px;
   --font-md: 16px;
@@ -869,7 +888,8 @@ html, body {
   font-size: var(--font-xs);
   padding-top: 2px;
   flex-shrink: 0;
-  font-family: monospace;
+  font-family: var(--font-family);
+  font-variant-numeric: tabular-nums;
 }
 
 .transcription-speaker {
@@ -984,7 +1004,7 @@ html, body {
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(11, 12, 14, 0.94);
+  background: var(--bg-overlay);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   z-index: 100;
@@ -1004,9 +1024,9 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(11, 12, 14, 0.82);
+  background: var(--bg-overlay-bar);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .meeting-header-title {
@@ -1032,9 +1052,10 @@ html, body {
 .meeting-timer {
   font-size: var(--font-xs);
   font-weight: 500;
-  color: #FDBA74;
-  font-family: monospace;
-  background: rgba(249, 115, 22, 0.12);
+  color: var(--accent-soft);
+  font-family: var(--font-family);
+  font-variant-numeric: tabular-nums;
+  background: var(--accent-subtle);
   padding: 4px 10px;
   border-radius: 999px;
 }
@@ -1108,12 +1129,12 @@ html, body {
 }
 
 .meeting-top-btn {
-  background: #27272A;
+  background: var(--bg-muted);
   border: none;
-  color: #A1A1AA;
+  color: var(--text-muted);
   padding: 6px 14px;
   height: 32px;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   font-size: var(--font-xs);
   font-weight: 600;
   display: flex;
@@ -1124,19 +1145,19 @@ html, body {
 }
 
 .meeting-top-btn:hover {
-  background: #3F3F46;
-  color: #FFFFFF;
+  background: var(--bg-muted-hover);
+  color: var(--text-primary);
   transform: translateY(-1px);
 }
 
 .meeting-top-btn.active {
-  background: #FFFFFF;
-  color: #0A0A0A;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
 }
 
 .meeting-top-btn.active:hover {
-  background: #E4E4E7;
-  color: #0A0A0A;
+  background: var(--btn-primary-hover);
+  color: var(--btn-primary-text);
 }
 
 .meeting-top-btn svg {
@@ -1497,9 +1518,9 @@ html, body {
   justify-content: center;
   gap: 12px;
   padding: 14px 24px;
-  background: rgba(11, 12, 14, 0.88);
+  background: var(--bg-overlay-bar);
   backdrop-filter: blur(16px);
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .call-ctrl-btn {
@@ -1510,10 +1531,10 @@ html, body {
   gap: 4px;
   width: 78px;
   height: 52px;
-  background: #FFFFFF;
+  background: var(--btn-primary-bg);
   border: none;
-  border-radius: 6px;
-  color: #0A0A0A;
+  border-radius: var(--radius-md);
+  color: var(--btn-primary-text);
   font-size: var(--font-xs);
   font-weight: 600;
   cursor: pointer;
@@ -1521,17 +1542,17 @@ html, body {
 }
 
 .call-ctrl-btn:hover {
-  background: #E4E4E7;
+  background: var(--btn-primary-hover);
   transform: translateY(-1px);
 }
 
 .call-ctrl-btn.active {
-  background: #FFFFFF;
-  color: #0A0A0A;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
 }
 
 .call-ctrl-btn.active:hover {
-  background: #E4E4E7;
+  background: var(--btn-primary-hover);
 }
 
 .call-ctrl-btn svg {
@@ -1582,12 +1603,13 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #A1A1AA;
-  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  background: var(--bg-glass);
   padding: 5px 10px;
   border-radius: 999px;
   font-size: var(--font-xs);
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
   user-select: none;
 }
 
@@ -1662,7 +1684,8 @@ html, body {
   padding: 2px 5px;
   border-radius: 4px;
   color: var(--accent);
-  font-family: monospace;
+  font-family: var(--font-family);
+  font-variant-numeric: tabular-nums;
 }
 
 .modal-footer {
@@ -1910,20 +1933,21 @@ body.theme-dark .transcription-card {
 /* Clean Minimal Transcription Card Badges (No Green/Emoji Clutter) */
 .card-duration-badge,
 .card-lang-badge {
-  background: rgba(255, 255, 255, 0.05) !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  color: #E4E4E7 !important;
-  font-family: 'Inter', var(--font-family);
+  background: var(--bg-glass) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-secondary) !important;
+  font-family: var(--font-family);
   font-size: var(--font-xs) !important;
   font-weight: 500 !important;
   letter-spacing: 0.02em;
   padding: 4px 11px !important;
-  border-radius: 6px !important;
+  border-radius: var(--radius-md) !important;
 }
 
 .card-duration-badge {
-  font-family: 'JetBrains Mono', monospace;
-  color: #F97316 !important;
+  font-family: var(--font-family);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent) !important;
 }
 
 /* Meeting Stage & Horizontal Control Bar */
