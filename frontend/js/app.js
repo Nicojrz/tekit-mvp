@@ -343,6 +343,7 @@
       const item = document.createElement('div');
       item.className = `chat-conversation-item ${c.id === state.activeChatId ? 'active' : ''}`;
       item.dataset.id = c.id;
+      item.dataset.chatAvatar = c.avatarText;
 
       item.innerHTML = `
         <div class="conv-avatar ${c.isTeam ? 'team-avatar' : ''}" data-avatar="${c.avatarText}">${c.avatarText}</div>

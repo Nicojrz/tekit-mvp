@@ -28,6 +28,14 @@
   --avatar-default: #18181B;
   --avatar-text: #FFFFFF;
 
+  /* Iluminación sutil por avatar para chat activo */
+  --avatar-am-glow: rgba(236, 72, 153, 0.14);
+  --avatar-cr-glow: rgba(59, 130, 246, 0.14);
+  --avatar-mg-glow: rgba(16, 185, 129, 0.14);
+  --avatar-sn-glow: rgba(139, 92, 246, 0.14);
+  --avatar-is-glow: rgba(249, 115, 22, 0.14);
+  --avatar-ar-glow: rgba(6, 182, 212, 0.14);
+
   /* Superficies unificadas (Dark Architectural Zinc) */
   --bg-base: #0B0C0E;
   --bg-surface: #0F1013;
@@ -321,9 +329,15 @@ html, body {
 }
 
 .chat-conversation-item.active {
-  background-color: var(--bg-card);
-  border-left: 3px solid var(--accent);
+  background-color: var(--avatar-glow, var(--bg-card));
 }
+
+.chat-conversation-item[data-chat-avatar="AM"] { --avatar-glow: var(--avatar-am-glow); }
+.chat-conversation-item[data-chat-avatar="CR"] { --avatar-glow: var(--avatar-cr-glow); }
+.chat-conversation-item[data-chat-avatar="MG"] { --avatar-glow: var(--avatar-mg-glow); }
+.chat-conversation-item[data-chat-avatar="SN"] { --avatar-glow: var(--avatar-sn-glow); }
+.chat-conversation-item[data-chat-avatar="IS"] { --avatar-glow: var(--avatar-is-glow); }
+.chat-conversation-item[data-chat-avatar="AR"] { --avatar-glow: var(--avatar-ar-glow); }
 
 .conv-avatar {
   width: 36px;
