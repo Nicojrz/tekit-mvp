@@ -19,6 +19,7 @@
     callStartTime: null,
     callTimerInterval: null,
     callDurationSeconds: 0,
+    participantJoinTimeouts: [],
     
     // Media & Hardware
     localStream: null,
@@ -145,6 +146,8 @@
 
     // Elementos de la Llamada / Reunión
     meetingOverlay: document.getElementById('meeting-overlay'),
+    meetingStage: document.querySelector('.meeting-stage'),
+    meetingParticipantsCount: document.getElementById('meeting-participants-count'),
     meetingLangSelect: document.getElementById('meeting-lang-select'),
     meetingName: document.getElementById('meeting-name'),
     meetingTimer: document.getElementById('meeting-timer'),
@@ -913,6 +916,7 @@
     state.transcriptionEntries = [];
     state.currentInterimText = '';
     state.lastSpeechError = null;
+    clearSimulatedParticipants();
 
     DOM.meetingTimer.textContent = '00:00';
     DOM.liveCaptionText.textContent = 'Los subtítulos en directo aparecerán aquí cuando hables...';
@@ -972,6 +976,71 @@
 
     // 6. Iniciar análisis de video (expresiones faciales)
     startVisionAnalysis();
+
+    // 7. Simular entrada progresiva de 4 participantes
+    startSimulatedParticipants();
+  }
+
+  const SIMULATED_PARTICIPANTS = [
+    { name: 'Carlos Ruiz', initials: 'CR', delayMs: 2500 },
+    { name: 'Ana Martínez', initials: 'AM', delayMs: 5000 },
+    { name: 'Mateo Gómez', initials: 'MG', delayMs: 8000 },
+    { name: 'Sofía Navarro', initials: 'SN', delayMs: 11000 }
+  ];
+
+  function updateParticipantCount(count) {
+    if (DOM.meetingStage) {
+      DOM.meetingStage.dataset.participants = String(count);
+    }
+    if (DOM.meetingParticipantsCount) {
+      DOM.meetingParticipantsCount.textContent = count === 1
+        ? '1 participante'
+        : `${count} participantes`;
+    }
+  }
+
+  function clearSimulatedParticipants() {
+    state.participantJoinTimeouts.forEach(id => clearTimeout(id));
+    state.participantJoinTimeouts = [];
+    if (DOM.meetingStage) {
+      DOM.meetingStage.querySelectorAll('.remote-user-tile').forEach(tile => tile.remove());
+    }
+    updateParticipantCount(1);
+  }
+
+  function appendSimulatedParticipant(participant) {
+    if (!state.isCallActive || !DOM.meetingStage) return;
+
+    const tile = document.createElement('div');
+    tile.className = 'video-tile remote-user-tile tile-joining';
+    tile.innerHTML = `
+      <div class="avatar-placeholder">
+        <div class="avatar-large remote-avatar" data-avatar="${escapeHtml(participant.initials)}">${escapeHtml(participant.initials)}</div>
+        <p class="user-display-name">${escapeHtml(participant.name)}</p>
+      </div>
+      <div class="tile-user-info">
+        <span class="tile-name">${escapeHtml(participant.name)}</span>
+        <span class="tile-mic-muted" title="Micrófono silenciado">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+            <path d="M19 11h-1.7c0 .74-.16 1.43-.43 2.05l1.23 1.23c.56-.98.9-2.09.9-3.28zm-4.02.17c0-.06.02-.11.02-.17V5c0-1.66-1.34-3-3-3S9 3.34 9 5v.18l5.98 5.99zM4.27 3L3 4.27l6.01 6.01V11c0 1.66 1.33 3 2.99 3 .22 0 .44-.03.65-.08l4.07 4.07c-1.38.72-2.99 1.14-4.72 1.14-3.02-.43-5.42-2.78-5.91-5.78-.1-.6-.39-1.14-1-1.14-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c1.95-.28 3.65-1.28 4.8-2.67l2.88 2.88 1.27-1.27L4.27 3z"/>
+          </svg>
+        </span>
+      </div>
+    `;
+
+    DOM.meetingStage.appendChild(tile);
+    const totalCount = DOM.meetingStage.querySelectorAll('.video-tile').length;
+    updateParticipantCount(totalCount);
+  }
+
+  function startSimulatedParticipants() {
+    clearSimulatedParticipants();
+    SIMULATED_PARTICIPANTS.forEach(participant => {
+      const timeoutId = setTimeout(() => {
+        appendSimulatedParticipant(participant);
+      }, participant.delayMs);
+      state.participantJoinTimeouts.push(timeoutId);
+    });
   }
 
   function startCallTimer() {
@@ -1231,6 +1300,7 @@
     }
 
     // 6. Ocultar pantalla de llamada y restaurar UI
+    clearSimulatedParticipants();
     state.isCallActive = false;
     DOM.meetingOverlay.classList.add('hidden');
     DOM.localVideo.srcObject = null;
