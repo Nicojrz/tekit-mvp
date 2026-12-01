@@ -26,6 +26,16 @@ Todo se procesa en el servidor local:
 
 Los subtítulos en vivo usan el reconocimiento de voz del navegador.
 
+### Descarga de modelos
+
+Se descargan solos la primera vez que arranca la app. Para obtenerlos a mano (por ejemplo, sin internet en el equipo de destino):
+
+| Modelo | Enlace | Dónde va |
+|---|---|---|
+| Whisper `small` | [Systran/faster-whisper-small](https://huggingface.co/Systran/faster-whisper-small) (otros tamaños: [Systran en Hugging Face](https://huggingface.co/Systran)) | Caché de Hugging Face (`~/.cache/huggingface/hub`) |
+| YuNet | [face_detection_yunet_2023mar.onnx](https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx) | `backend/models/` |
+| HSEmotion EfficientNet-B0 | [enet_b0_8_best_vgaf.onnx](https://github.com/HSE-asavchenko/face-emotion-recognition/raw/main/models/affectnet_emotions/onnx/enet_b0_8_best_vgaf.onnx) | `backend/models/` |
+
 ## Estructura
 
 ```
