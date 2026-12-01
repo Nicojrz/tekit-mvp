@@ -147,11 +147,12 @@
     // Elementos de la Llamada / Reunión
     meetingOverlay: document.getElementById('meeting-overlay'),
     meetingStage: document.querySelector('.meeting-stage'),
+    meetingParticipantsIndicator: document.getElementById('meeting-participants-indicator'),
     meetingParticipantsCount: document.getElementById('meeting-participants-count'),
     meetingLangSelect: document.getElementById('meeting-lang-select'),
     meetingName: document.getElementById('meeting-name'),
     meetingTimer: document.getElementById('meeting-timer'),
-    speechStatus: document.getElementById('speech-recognition-status'),
+    speechStatus: document.getElementById('speech-status-text') || document.getElementById('speech-recognition-status'),
     localVideo: document.getElementById('local-video'),
     localAvatarPlaceholder: document.getElementById('local-avatar-placeholder'),
     liveCaptionsBox: document.getElementById('live-captions-box'),
@@ -309,7 +310,7 @@
     if (state.isCallActive && state.speechRecognition) {
       const effectiveLang = getEffectiveLanguage();
       state.speechRecognition.lang = effectiveLang;
-      DOM.speechStatus.textContent = `🎙️ Transcribiendo [${getLanguageName(newLang)}]...`;
+      if (DOM.speechStatus) DOM.speechStatus.textContent = `Transcribiendo [${getLanguageName(newLang)}]`;
       try {
         state.speechRecognition.stop();
         // onend se encarga de reanudar con el nuevo idioma
@@ -699,11 +700,6 @@
   // ANÁLISIS DE VIDEO EN VIVO (detección de rostro y expresiones)
   // El servidor usa YuNet (rostro) + HSEmotion (expresión)
   // ========================================================
-  const EXPRESSION_ICONS = {
-    feliz: '😊', neutral: '😐', sorpresa: '😮', enojo: '🧐',
-    triste: '🤔', miedo: '😟', asco: '😒', desprecio: '😏'
-  };
-
   const getApiBase = () => (window.location.protocol.startsWith('http') && window.location.port === '8000' ? '' : activeApiBase);
 
   function startVisionAnalysis() {
@@ -814,9 +810,7 @@
 
     if (data.found) {
       DOM.visionCoachDot.className = 'vision-coach-dot';
-      const icon = EXPRESSION_ICONS[data.expression] || '🙂';
-
-      DOM.visionCoachText.textContent = `${icon} ${data.expression_display || 'Atención activa'}`;
+      DOM.visionCoachText.textContent = data.expression_display || 'Atención activa';
 
       // Dibujar marco elegante alrededor del rostro
       if (DOM.visionFaceCanvas && DOM.localVideo) {
@@ -993,7 +987,10 @@
       DOM.meetingStage.dataset.participants = String(count);
     }
     if (DOM.meetingParticipantsCount) {
-      DOM.meetingParticipantsCount.textContent = count === 1
+      DOM.meetingParticipantsCount.textContent = String(count);
+    }
+    if (DOM.meetingParticipantsIndicator) {
+      DOM.meetingParticipantsIndicator.title = count === 1
         ? '1 participante'
         : `${count} participantes`;
     }
@@ -1171,7 +1168,7 @@
 
     if (!SpeechRecognition) {
       state.lastSpeechError = 'browser-unsupported';
-      DOM.speechStatus.textContent = '⚠️ Reconocimiento nativo no soportado (sólo audio)';
+      if (DOM.speechStatus) DOM.speechStatus.textContent = 'Sólo grabación de audio';
       DOM.liveCaptionText.textContent = 'Tu navegador no ofrece subtítulos en vivo. El audio se grabará y se transcribirá con Whisper al colgar.';
       return;
     }
@@ -1182,7 +1179,7 @@
       state.speechRecognition.interimResults = true;
       state.speechRecognition.lang = getEffectiveLanguage();
 
-      DOM.speechStatus.textContent = `🎙️ Transcribiendo [${getLanguageName(state.selectedLanguage)}]...`;
+      if (DOM.speechStatus) DOM.speechStatus.textContent = `Transcribiendo [${getLanguageName(state.selectedLanguage)}]`;
 
       state.speechRecognition.onresult = (event) => {
         let interimTranscript = '';
@@ -1218,12 +1215,12 @@
         console.warn('SpeechRecognition error:', event.error);
         state.lastSpeechError = event.error;
         if (event.error === 'not-allowed') {
-          DOM.speechStatus.textContent = '❌ Permiso de micrófono denegado';
+          if (DOM.speechStatus) DOM.speechStatus.textContent = 'Permiso de micrófono denegado';
           state.speechBlocked = true;
         } else if (event.error === 'language-not-supported') {
-          DOM.speechStatus.textContent = '⚠️ Idioma no soportado por el navegador';
+          if (DOM.speechStatus) DOM.speechStatus.textContent = 'Idioma no soportado';
         } else if (event.error === 'network') {
-          DOM.speechStatus.textContent = '⚠️ Error de conexión de voz';
+          if (DOM.speechStatus) DOM.speechStatus.textContent = 'Error de conexión de voz';
         }
       };
 
@@ -1244,7 +1241,7 @@
 
     } catch (err) {
       console.error('Error al iniciar SpeechRecognition:', err);
-      DOM.speechStatus.textContent = '⚠️ Error en reconocimiento';
+      if (DOM.speechStatus) DOM.speechStatus.textContent = 'Error en reconocimiento';
     }
   }
 
@@ -1443,13 +1440,13 @@
         DOM.toggleMicBtn.classList.add('active');
         DOM.toggleMicBtn.querySelector('.icon-mic-on').classList.remove('hidden');
         DOM.toggleMicBtn.querySelector('.icon-mic-off').classList.add('hidden');
-        DOM.speechStatus.textContent = `🎙️ Transcribiendo [${getLanguageName(state.selectedLanguage)}]...`;
+        if (DOM.speechStatus) DOM.speechStatus.textContent = `Transcribiendo [${getLanguageName(state.selectedLanguage)}]`;
       } else {
         DOM.toggleMicBtn.classList.add('off');
         DOM.toggleMicBtn.classList.remove('active');
         DOM.toggleMicBtn.querySelector('.icon-mic-on').classList.add('hidden');
         DOM.toggleMicBtn.querySelector('.icon-mic-off').classList.remove('hidden');
-        DOM.speechStatus.textContent = '🔇 Micrófono silenciado';
+        if (DOM.speechStatus) DOM.speechStatus.textContent = 'Micrófono silenciado';
         DOM.audioLevelBar.style.opacity = '0.1';
       }
     }
@@ -1486,23 +1483,30 @@
     state.showCaptions = !state.showCaptions;
     if (state.showCaptions) {
       DOM.liveCaptionsBox.classList.remove('hidden');
-      DOM.toggleCaptionsBtn.style.background = 'rgba(91, 95, 199, 0.4)';
+      DOM.toggleCaptionsBtn.classList.add('active');
     } else {
       DOM.liveCaptionsBox.classList.add('hidden');
-      DOM.toggleCaptionsBtn.style.background = '';
+      DOM.toggleCaptionsBtn.classList.remove('active');
     }
   }
 
   function sendCallReaction() {
-    const emojis = ['👏', '❤️', '👍', '🎉', '💡'];
-    const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+    const reactionSvgs = [
+      '<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>',
+      '<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+      '<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+      '<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+    ];
+    const randomSvg = reactionSvgs[Math.floor(Math.random() * reactionSvgs.length)];
 
     const reactionEl = document.createElement('div');
-    reactionEl.textContent = randomEmoji;
+    reactionEl.innerHTML = randomSvg;
     reactionEl.style.position = 'absolute';
     reactionEl.style.bottom = '90px';
     reactionEl.style.left = '50%';
-    reactionEl.style.fontSize = '40px';
+    reactionEl.style.display = 'flex';
+    reactionEl.style.alignItems = 'center';
+    reactionEl.style.justifyContent = 'center';
     reactionEl.style.transform = 'translateX(-50%)';
     reactionEl.style.pointerEvents = 'none';
     reactionEl.style.transition = 'all 1.2s ease-out';
