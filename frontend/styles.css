@@ -657,7 +657,6 @@ html, body {
   max-width: 760px;
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  border-left: 4px solid var(--accent);
   border-radius: var(--radius-lg);
   padding: 16px 20px;
   box-shadow: var(--shadow-card);
@@ -1299,7 +1298,7 @@ html, body {
 
 .vision-metrics-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 10px;
   margin-top: 2px;
 }
@@ -1775,10 +1774,6 @@ body.theme-dark .transcription-card {
   border: 1px solid rgba(255, 255, 255, 0.08) !important;
   border-radius: 8px !important;
   box-shadow: none !important;
-}
-
-.transcription-card {
-  border-left: 2px solid #F97316 !important;
 }
 
 .tk-meet-button {

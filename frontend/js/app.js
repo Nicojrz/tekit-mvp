@@ -427,7 +427,7 @@
     if (msg.isProcessing) {
       transcriptionContentHtml = `
         <div class="transcription-empty-notice">
-          ⏳ Transcribiendo la grabación con Whisper...
+          Transcribiendo la grabación con Whisper...
         </div>
       `;
     } else if (msg.transcription && msg.transcription.length > 0) {
@@ -464,7 +464,6 @@
     if (msg.visionSummary && msg.visionSummary.frames_received > 0) {
       const vs = msg.visionSummary;
       const covPct = Math.round(vs.coverage_pct !== undefined ? vs.coverage_pct : (vs.coverage * 100));
-      const posPct = Math.round(vs.positive_ratio_pct !== undefined ? vs.positive_ratio_pct : (vs.positive_ratio * 100));
       const expSecs = vs.expression_seconds || {};
 
       const totalObs = Math.max(vs.observed_s || 1, 0.001);
@@ -474,14 +473,14 @@
       const tensionPct = Math.round((((expSecs.enojo || 0) + (expSecs.desprecio || 0) + (expSecs.asco || 0) + (expSecs.miedo || 0) + (expSecs.triste || 0)) / totalObs) * 100);
 
       const dominantMap = {
-        'feliz': 'Positiva / Agradable 😊',
-        'neutral': 'Neutral / Enfocada 😐',
-        'sorpresa': 'Atenta / Sorpresa 😮',
-        'enojo': 'Concentrada / Tensión 🧐',
-        'triste': 'Seria 🤔',
-        'miedo': 'Alerta 😟',
-        'asco': 'Disgusto / Desacuerdo 😒',
-        'desprecio': 'Escéptica / Desacuerdo 😏',
+        'feliz': 'Positiva / Agradable',
+        'neutral': 'Neutral / Enfocada',
+        'sorpresa': 'Atenta / Sorpresa',
+        'enojo': 'Concentrada / Tensión',
+        'triste': 'Seria',
+        'miedo': 'Alerta',
+        'asco': 'Disgusto / Desacuerdo',
+        'desprecio': 'Escéptica / Desacuerdo',
         'sin datos': 'Sin datos suficientes'
       };
       const dominantText = dominantMap[vs.dominant] || vs.dominant || 'Neutral';
@@ -498,22 +497,18 @@
               Análisis de video y expresiones (Visión por Computadora):
             </h5>
             <button class="btn-card-action btn-export-vision" title="Exportar reporte detallado JSON">
-              📊 Exportar JSON
+              Exportar JSON
             </button>
           </div>
 
           <div class="vision-metrics-grid">
             <div class="vision-metric-box">
               <span class="vision-metric-label">Presencia en cámara</span>
-              <span class="vision-metric-val">🎯 ${covPct}%</span>
+              <span class="vision-metric-val">${covPct}%</span>
             </div>
             <div class="vision-metric-box">
               <span class="vision-metric-label">Expresión dominante</span>
               <span class="vision-metric-val">${dominantText}</span>
-            </div>
-            <div class="vision-metric-box">
-              <span class="vision-metric-label">Balance positivo</span>
-              <span class="vision-metric-val">📈 ${posPct}%</span>
             </div>
           </div>
 
@@ -615,7 +610,7 @@
         }
         navigator.clipboard.writeText(fullText).then(() => {
           const originalText = copyBtn.innerHTML;
-          copyBtn.innerHTML = '✅ ¡Copiado!';
+          copyBtn.innerHTML = '¡Copiado!';
           setTimeout(() => { copyBtn.innerHTML = originalText; }, 2000);
         });
       });
@@ -1309,7 +1304,7 @@
     };
 
     activeConv.messages.push(card);
-    activeConv.lastMessage = `📹 Reunión finalizada (${duration})`;
+    activeConv.lastMessage = `Reunión finalizada (${duration})`;
     activeConv.lastTime = card.time;
     renderMessages();
     renderConversations(DOM.filterChatsInput.value);
