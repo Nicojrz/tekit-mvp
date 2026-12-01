@@ -677,17 +677,20 @@ html, body {
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 16px 20px;
+  padding: 24px 28px;
   box-shadow: var(--shadow-card);
   animation: slideUp 0.35s ease;
   user-select: text;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .card-meeting-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 12px;
+  padding-bottom: 16px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -764,13 +767,13 @@ html, body {
 
 /* Audio Player in Card */
 .card-audio-section {
-  margin-top: 14px;
+  margin-top: 0;
   background-color: var(--bg-secondary);
   border-radius: var(--radius-md);
-  padding: 10px 14px;
+  padding: 14px 18px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
 }
 
 .audio-section-label {
@@ -780,6 +783,12 @@ html, body {
   font-size: var(--font-xs);
   font-weight: 600;
   color: var(--text-secondary);
+}
+
+.audio-section-label span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .audio-controls-row {
@@ -817,14 +826,17 @@ html, body {
 
 /* Transcription Content Section */
 .card-transcription-section {
-  margin-top: 14px;
+  margin-top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .transcription-header-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
+  margin-bottom: 0;
 }
 
 .transcription-header-row h5 {
@@ -866,12 +878,12 @@ html, body {
   background-color: var(--bg-main);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 12px 14px;
+  padding: 16px 18px;
   max-height: 240px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .transcription-line {
@@ -1360,13 +1372,13 @@ html, body {
 
 /* Post-Meeting Card Video Insights Section */
 .card-vision-section {
-  margin-top: 14px;
+  margin-top: 0;
   background-color: var(--bg-secondary);
   border-radius: var(--radius-md);
-  padding: 12px 14px;
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
   border: 1px solid var(--border-subtle);
 }
 
@@ -1388,23 +1400,26 @@ html, body {
 .vision-metrics-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-top: 2px;
+  gap: 14px;
+  margin-top: 0;
 }
 
 .vision-metric-box {
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 8px 10px;
+  padding: 12px 14px;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 6px;
 }
 
 .vision-metric-label {
   font-size: var(--font-xs);
   color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .vision-metric-val {
@@ -1416,8 +1431,8 @@ html, body {
 .vision-distribution-wrap {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-top: 4px;
+  gap: 10px;
+  margin-top: 2px;
 }
 
 .vision-distribution-title {
